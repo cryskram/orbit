@@ -4,7 +4,7 @@
 M0 complete. Go module, CLI entry point, Nix devshell and local checks are in place. No cloud infrastructure provisioned. No DNS changes made.
 
 ## Current milestone
-None in progress. M1 complete; M2 (CloudPe infrastructure design) is next, pending owner approval.
+M2: CloudPe infrastructure design. Terraform written in `infra/cloudpe`; waiting for the owner to run `terraform plan`.
 
 ## Completed
 - M0: repository foundation (module `github.com/cryskram/orbit`, `cmd/orbit`, flake devshell, `just check`).
@@ -23,7 +23,8 @@ None in progress. M1 complete; M2 (CloudPe infrastructure design) is next, pendi
 - `go build ./cmd/orbit` builds; binary exits 2 with "no commands yet".
 
 ## Next actions
-1. Owner approves starting M2 (CloudPe infrastructure design).
+1. Owner creates a CloudPe application credential and a Tailscale auth key, then runs `terraform plan` in `infra/cloudpe` from `nix develop .#infra`.
+2. Owner shares the plan summary for review. No `apply` without explicit approval.
 
 ## Infrastructure state
 Unknown until explicitly inspected with user approval. Do not infer that Cloudflare, CloudPe, or Vercel changes have occurred.

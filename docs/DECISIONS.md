@@ -54,9 +54,22 @@ Status: accepted
 
 Move `vageesh.in` to Cloudflare (Free, full setup), point the apex and `www` at the Vercel portfolio (DNS only), keep the no-mail records, and send `*.vageesh.in` through one tunnel to Traefik. Details in [DNS.md](DNS.md).
 
+## D011: Terraform for infrastructure
+Status: accepted
+
+Use Terraform (owner's choice) with the OpenStack provider `~> 3.5`. It runs only from the `infra` devshell and only by the owner.
+
+## D012: Private VM on CloudPe
+Status: accepted
+
+One Ubuntu 24.04 VM (`a.cpu1.4g`, IN-WEST2) on a private network behind a router, with no ingress rules and no public IPv4.
+
+## D013: Admin access through Tailscale
+Status: accepted
+
+cloud-init joins Tailscale with a single-use auth key; SSH happens over the tailnet. A failed join means replacing the VM, not opening ports.
+
 ## Open decisions
-- CloudPe VM size and billing model.
 - Whether control plane initially runs locally or on the VM.
 - Traefik Docker provider versus file provider.
 - Initial authentication model.
-- Terraform (BUSL) or OpenTofu (MPL) for IaC.

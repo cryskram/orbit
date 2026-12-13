@@ -24,12 +24,14 @@ Status: complete (see [DNS.md](DNS.md))
 No DNS or account changes without explicit approval.
 
 ## M2: CloudPe infrastructure design
-Status: planned
-- [ ] Verify balance, credit terms, billing granularity and VM pricing.
-- [ ] Verify public IPv4, storage, networking and extra charges.
-- [ ] Verify OpenStack API and Terraform provider compatibility.
-- [ ] Write Terraform configuration.
-- [ ] Review a plan only when explicitly authorized.
+Status: in progress
+- [x] Verify billing granularity and VM pricing.
+- [ ] Verify balance and credit/trial terms (owner, in the dashboard).
+- [x] Verify public IPv4, storage, networking and extra charges.
+- [x] Verify Terraform provider resources and arguments (v3.5.1 docs).
+- [ ] Verify OpenStack API compatibility (first successful `terraform plan`).
+- [x] Write Terraform configuration.
+- [ ] Owner runs `terraform plan` and reviews it.
 No Terraform commands or provisioning without explicit approval.
 
 ## M3: VM networking and ingress

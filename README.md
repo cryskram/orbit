@@ -23,7 +23,7 @@ The existing Vercel-hosted website must remain unaffected.
 Initial design and repository-foundation phase. No cloud infrastructure should be provisioned until explicitly approved.
 
 ## Development
-Enter the development shell with `nix develop`, then run `just check` (lint, vet, test) or `just fmt`.
+Enter the development shell with `nix develop`, then run `just check` (lint, vet, test) or `just fmt`. Terraform lives in `nix develop .#infra`.
 
 ## Documentation
 - [Architecture](docs/ARCHITECTURE.md)

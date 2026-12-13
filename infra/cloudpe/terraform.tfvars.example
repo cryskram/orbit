@@ -1,0 +1,4 @@
+image_name         = "<Ubuntu 24.04 image name from the dashboard>"
+subnet_cidr        = "<private /24>"
+dns_nameservers    = ["<resolver>", "<resolver>"]
+ssh_public_key     = "<contents of ~/.ssh/id_ed25519.pub>"
