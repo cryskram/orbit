@@ -3,7 +3,8 @@
 ## Mission
 Orbit is an open-source, self-hosted deployment platform. Initial target:
 - Domain: `vageesh.in`
-- App namespace: `*.apps.vageesh.in`
+- App namespace: `*.vageesh.in`
+- Dashboard: `orbit.vageesh.in`
 - VM: CloudPe
 - IaC: Terraform
 - DNS/edge: Cloudflare

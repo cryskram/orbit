@@ -6,7 +6,7 @@ Status: accepted
 Orbit starts as a personal, single-VM deployment platform. Multi-VM support is a future design constraint, not an initial implementation requirement.
 
 ## D002: Application namespace
-Status: proposed
+Status: superseded by D009
 
 Use `<service>.apps.vageesh.in` rather than placing every workload directly under `vageesh.in`. This separates personal services from deployed applications and scopes wildcard routing.
 
@@ -40,10 +40,18 @@ Status: accepted
 
 `just check` runs `golangci-lint run` (default linters plus gofmt), `go vet` and `go test`. It never rewrites files; `just fmt` does.
 
+## D009: Flat application namespace
+Status: accepted
+
+Applications use `<service>.vageesh.in`; the dashboard is `orbit.vageesh.in`. A proxied one-level wildcard is covered by Cloudflare Universal SSL, unlike `*.apps.vageesh.in`. Explicit DNS records win over the wildcard, so the Vercel root and `www` are unaffected.
+
+Consequences:
+- Orbit must reject service names that collide with reserved or existing names (`www`, `orbit`, and every name already in the zone).
+- Apps share the parent domain with the website, so cookies set for `.vageesh.in` are visible to every app; the website should not use domain-wide cookies.
+
 ## Open decisions
 - CloudPe VM size and billing model.
 - Whether control plane initially runs locally or on the VM.
 - Traefik Docker provider versus file provider.
 - Initial authentication model.
 - Terraform (BUSL) or OpenTofu (MPL) for IaC.
-- Edge TLS for `*.apps.vageesh.in`: Universal SSL covers only one subdomain level, so a second-level wildcard needs Advanced Certificate Manager or Total TLS (cost to verify in M1), or a flat `<service>-apps.vageesh.in` scheme.

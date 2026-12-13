@@ -13,7 +13,7 @@ Browser
   -> application container
 ```
 
-Applications use `<service>.apps.vageesh.in`. Wildcard DNS resolves the namespace to the Tunnel target. Traefik routes only registered services; unknown hostnames return 404.
+Applications use `<service>.vageesh.in`; the Orbit dashboard is `orbit.vageesh.in`. Wildcard DNS resolves unclaimed names to the Tunnel target; explicit records (root, `www`, anything else already in the zone) take precedence and stay untouched. Traefik routes only registered services; unknown hostnames return 404.
 
 ## Intended deployment path
 ```text

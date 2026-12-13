@@ -15,7 +15,8 @@ Status: complete
 Status: planned
 - [ ] Inventory existing Vercel domain configuration.
 - [ ] Design Cloudflare DNS migration without interrupting the website.
-- [ ] Define `*.apps.vageesh.in` wildcard behavior, including edge TLS (Universal SSL does not cover second-level wildcards).
+- [ ] Define `*.vageesh.in` wildcard behavior and the reserved-name list.
+- [ ] Route `orbit.vageesh.in` to the dashboard.
 - [ ] Design Tunnel hostname routing.
 - [ ] Document rollback.
 No DNS or account changes without explicit approval.

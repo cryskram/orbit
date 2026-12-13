@@ -6,7 +6,8 @@ The long-term goal is to deploy applications from Git, build and run containers,
 
 ## Initial target
 - Domain: `vageesh.in`
-- Application namespace: `*.apps.vageesh.in`
+- Application namespace: `*.vageesh.in`
+- Dashboard: `orbit.vageesh.in`
 - VM: CloudPe
 - DNS/edge: Cloudflare
 - Connectivity: Cloudflare Tunnel
