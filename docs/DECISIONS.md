@@ -28,7 +28,7 @@ No Terraform, cloud-provider, DNS, or remote infrastructure commands may be exec
 ## D006: Module path and hosting
 Status: accepted
 
-Module `github.com/cryskram/orbit`, hosted at `github.com/cryskram/orbit`, private until a license is chosen.
+Module `github.com/cryskram/orbit`, hosted at `github.com/cryskram/orbit`, public. No license yet, so all rights reserved until one is chosen.
 
 ## D007: Go toolchain from the flake
 Status: accepted
