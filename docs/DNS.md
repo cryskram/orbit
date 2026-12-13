@@ -16,7 +16,7 @@ No Vercel records existed. The portfolio is a Vercel project that was never atta
 ## Target zone (Cloudflare, Free plan, full setup)
 | Name | Type | Value | Proxy | When |
 |---|---|---|---|---|
-| `vageesh.in` | A | apex value from the Vercel project's Domains page | DNS only | Phase A |
+| `vageesh.in` | CNAME (flattened) | target from the Vercel project's Domains page; replaces the imported parking A record | DNS only | Phase A |
 | `www` | CNAME | `www` value from the Vercel project's Domains page | DNS only | Phase A |
 | `vageesh.in` | MX / TXT | null MX, `v=spf1 -all` | - | Phase A |
 | `_dmarc` | TXT | `v=DMARC1; p=reject` | - | Phase A |
