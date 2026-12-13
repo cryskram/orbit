@@ -30,7 +30,7 @@ Developer
 The deployment path and request path are separate concerns.
 
 ## Existing website constraint
-The root domain and `www` currently serve a Vercel-hosted website. Orbit must not require moving it to the VM. DNS migration must preserve Vercel's exact required records and be approved before changes.
+The root domain and `www` serve the owner's Vercel-hosted portfolio through explicit, DNS-only records (see [DNS.md](DNS.md)). Orbit must never require moving it or changing those records. Orbit must not require moving it to the VM. DNS migration must preserve Vercel's exact required records and be approved before changes.
 
 ## Initial technology direction
 - Go for CLI and agent.

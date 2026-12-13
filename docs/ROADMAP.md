@@ -12,13 +12,14 @@ Status: complete
 - [x] Commit foundation.
 
 ## M1: Domain and Cloudflare design
-Status: planned
-- [ ] Inventory existing Vercel domain configuration.
-- [ ] Design Cloudflare DNS migration without interrupting the website.
-- [ ] Define `*.vageesh.in` wildcard behavior and the reserved-name list.
-- [ ] Route `orbit.vageesh.in` to the dashboard.
-- [ ] Design Tunnel hostname routing.
-- [ ] Document rollback.
+Status: in progress (design done, see [DNS.md](DNS.md))
+- [x] Inventory existing domain configuration (parked at Hostinger, no Vercel records).
+- [x] Design Cloudflare DNS migration without interrupting the website.
+- [x] Define `*.vageesh.in` wildcard behavior and the reserved-name list.
+- [x] Route `orbit.vageesh.in` to the dashboard.
+- [x] Design Tunnel hostname routing.
+- [x] Document rollback.
+- [ ] Owner moves nameservers to Cloudflare (Phase A) and hardens the zone (Phase B).
 No DNS or account changes without explicit approval.
 
 ## M2: CloudPe infrastructure design

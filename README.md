@@ -30,6 +30,7 @@ Enter the development shell with `nix develop`, then run `just check` (lint, vet
 - [Roadmap](docs/ROADMAP.md)
 - [Decisions](docs/DECISIONS.md)
 - [Progress](docs/PROGRESS.md)
+- [DNS and Cloudflare](docs/DNS.md)
 
 ## Safety
 Terraform files may be authored and reviewed locally. No Terraform command or cloud/DNS operation may be executed without explicit, current approval.

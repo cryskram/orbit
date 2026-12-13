@@ -14,7 +14,7 @@ Orbit is an open-source, self-hosted deployment platform. Initial target:
 - Language: Go
 - Development: NixOS / Nix flakes
 
-The existing Vercel website must remain operational. Never assume or alter its DNS records.
+The owner's Vercel portfolio is served at `vageesh.in` and `www` and must remain operational. Never assume or alter its DNS records. Never commit IP addresses or other infrastructure identifiers.
 
 ## Absolute infrastructure execution boundary
 

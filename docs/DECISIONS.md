@@ -49,6 +49,11 @@ Consequences:
 - Orbit must reject service names that collide with reserved or existing names (`www`, `orbit`, and every name already in the zone).
 - Apps share the parent domain with the website, so cookies set for `.vageesh.in` are visible to every app; the website should not use domain-wide cookies.
 
+## D010: Cloudflare DNS with one wildcard tunnel route
+Status: accepted
+
+Move `vageesh.in` to Cloudflare (Free, full setup), point the apex and `www` at the Vercel portfolio (DNS only), keep the no-mail records, and send `*.vageesh.in` through one tunnel to Traefik. Details in [DNS.md](DNS.md).
+
 ## Open decisions
 - CloudPe VM size and billing model.
 - Whether control plane initially runs locally or on the VM.
