@@ -19,7 +19,8 @@ Status: in progress (design done, see [DNS.md](DNS.md))
 - [x] Route `orbit.vageesh.in` to the dashboard.
 - [x] Design Tunnel hostname routing.
 - [x] Document rollback.
-- [ ] Owner moves nameservers to Cloudflare (Phase A) and hardens the zone (Phase B).
+- [x] Owner moves nameservers to Cloudflare and attaches the Vercel portfolio (Phase A).
+- [ ] Owner hardens the zone (Phase B).
 No DNS or account changes without explicit approval.
 
 ## M2: CloudPe infrastructure design
