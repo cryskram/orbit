@@ -1,0 +1,53 @@
+# Orbit Architecture
+
+## Product shape
+Orbit is intended to be a self-hosted deployment platform with a small control plane and deployment agent. The initial target is one CloudPe VM. Multi-VM support is a future design constraint, not an initial requirement.
+
+## Intended request path
+```text
+Browser
+  -> Cloudflare DNS / Edge
+  -> Cloudflare Tunnel
+  -> cloudflared on VM
+  -> Traefik
+  -> application container
+```
+
+Applications use `<service>.apps.vageesh.in`. Wildcard DNS resolves the namespace to the Tunnel target. Traefik routes only registered services; unknown hostnames return 404.
+
+## Intended deployment path
+```text
+Developer
+  -> Orbit CLI / API
+  -> deployment agent
+  -> clone source
+  -> build image
+  -> start container
+  -> register route
+  -> health check
+```
+
+The deployment path and request path are separate concerns.
+
+## Existing website constraint
+The root domain and `www` currently serve a Vercel-hosted website. Orbit must not require moving it to the VM. DNS migration must preserve Vercel's exact required records and be approved before changes.
+
+## Initial technology direction
+- Go for CLI and agent.
+- Docker for application runtime.
+- Traefik for HTTP routing.
+- Cloudflare Tunnel for ingress.
+- Terraform for infrastructure definitions.
+- SQLite for initial metadata, subject to review.
+- Nix flakes for development.
+
+## Security boundaries
+- Never expose unauthenticated Docker TCP.
+- Treat Docker socket access as highly privileged.
+- Protect administrative interfaces.
+- Prefer Tailscale for VM administration.
+- Apply workload resource limits.
+- Keep secrets out of Git, logs and Terraform state where possible.
+- Cloudflare proxying does not replace application authentication.
+
+This describes intended architecture, not deployed infrastructure.

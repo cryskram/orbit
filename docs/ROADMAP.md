@@ -1,0 +1,76 @@
+# Orbit Roadmap
+
+Statuses: planned, in progress, blocked, complete.
+
+## M0: Repository foundation
+Status: complete
+- [x] Confirm repository and Go module identity.
+- [x] Establish Nix development shell.
+- [x] Establish Go module and CLI skeleton.
+- [x] Add local quality checks.
+- [x] Review architecture and decisions.
+- [x] Commit foundation.
+
+## M1: Domain and Cloudflare design
+Status: planned
+- [ ] Inventory existing Vercel domain configuration.
+- [ ] Design Cloudflare DNS migration without interrupting the website.
+- [ ] Define `*.apps.vageesh.in` wildcard behavior, including edge TLS (Universal SSL does not cover second-level wildcards).
+- [ ] Design Tunnel hostname routing.
+- [ ] Document rollback.
+No DNS or account changes without explicit approval.
+
+## M2: CloudPe infrastructure design
+Status: planned
+- [ ] Verify balance, credit terms, billing granularity and VM pricing.
+- [ ] Verify public IPv4, storage, networking and extra charges.
+- [ ] Verify OpenStack API and Terraform provider compatibility.
+- [ ] Write Terraform configuration.
+- [ ] Review a plan only when explicitly authorized.
+No Terraform commands or provisioning without explicit approval.
+
+## M3: VM networking and ingress
+Status: planned
+- [ ] Design firewall policy.
+- [ ] Configure Tunnel and Traefik after approval.
+- [ ] Define unknown-host behavior.
+- [ ] Test with a disposable service.
+
+## M4: Orbit CLI
+Status: planned
+- [ ] Add CLI entry point and config loading.
+- [ ] Add `version`, `doctor`, and `init`.
+- [ ] Add unit tests.
+
+## M5: Container lifecycle
+Status: planned
+- [ ] Integrate Docker Engine API.
+- [ ] Build, start, stop, restart and remove applications.
+- [ ] Add health checks and resource limits.
+
+## M6: Routing
+Status: planned
+- [ ] Allocate unique hostnames.
+- [ ] Register and remove Traefik routes.
+- [ ] Reject unregistered hostnames.
+- [ ] Test route lifecycle.
+
+## M7: Git-based deployment
+Status: planned
+- [ ] Clone repositories.
+- [ ] Support Dockerfile builds and branch selection.
+- [ ] Capture build logs and deployment status.
+
+## M8: Operations
+Status: planned
+- [ ] Logs, deployment history and rollbacks.
+- [ ] Persistent volumes and resource visibility.
+
+## M9: Open-source release
+Status: planned
+- [ ] Select license.
+- [ ] Complete README and installation guide.
+- [ ] Add examples, contribution guide and security policy.
+- [ ] Prepare first tagged release.
+
+Complete one milestone at a time. Do not automatically start the next milestone.
