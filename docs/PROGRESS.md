@@ -15,8 +15,7 @@ None in progress. M1 (Domain and Cloudflare design) is next, pending owner appro
 - `go build ./cmd/orbit` builds; binary exits 2 with "no commands yet".
 
 ## Next actions
-1. Owner chooses license (MIT or Apache-2.0).
-2. Owner approves starting M1.
+1. Owner approves starting M1.
 
 ## Infrastructure state
 Unknown until explicitly inspected with user approval. Do not infer that Cloudflare, CloudPe, or Vercel changes have occurred.

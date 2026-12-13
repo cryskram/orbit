@@ -34,4 +34,4 @@ Enter the development shell with `nix develop`, then run `just check` (lint, vet
 Terraform files may be authored and reviewed locally. No Terraform command or cloud/DNS operation may be executed without explicit, current approval.
 
 ## License
-Not selected yet. Do not add a license until the project owner chooses one.
+[MIT](LICENSE)

@@ -68,7 +68,7 @@ Status: planned
 
 ## M9: Open-source release
 Status: planned
-- [ ] Select license.
+- [x] Select license (MIT).
 - [ ] Complete README and installation guide.
 - [ ] Add examples, contribution guide and security policy.
 - [ ] Prepare first tagged release.
