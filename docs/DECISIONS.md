@@ -57,7 +57,7 @@ Move `vageesh.in` to Cloudflare (Free, full setup), point the apex and `www` at 
 ## D011: Terraform for infrastructure
 Status: accepted
 
-Use Terraform (owner's choice) with the OpenStack provider `~> 3.5`. It runs only from the `infra` devshell and only by the owner.
+Use Terraform (owner's choice) with the OpenStack provider `~> 3.5`. It runs from the default devshell and is applied only by the owner.
 
 ## D012: Private VM on CloudPe
 Status: accepted

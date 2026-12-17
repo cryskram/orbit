@@ -10,8 +10,7 @@
     in {
       devShells = forAllSystems (system:
         let
-          pkgs = import nixpkgs { inherit system; };
-          unfreePkgs = import nixpkgs {
+          pkgs = import nixpkgs {
             inherit system;
             config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "terraform";
           };
@@ -22,12 +21,11 @@
               gopls
               golangci-lint
               just
+              terraform
+              cloudflared
+              rclone
+              jq
             ];
-          };
-
-          # Terraform is unfree and not in the binary cache, so it lives in its own shell.
-          infra = pkgs.mkShell {
-            packages = [ unfreePkgs.terraform ];
           };
         });
     };
