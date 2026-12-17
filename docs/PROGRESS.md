@@ -4,7 +4,7 @@
 M0 complete. Go module, CLI entry point, Nix devshell and local checks are in place. No cloud infrastructure provisioned. No DNS changes made.
 
 ## Current milestone
-M1.5: Cloudflare as code. Adoption plan verified (10 imports, 0 changes); waiting for the owner's import-only apply. M2 (VM) is on hold.
+M1.5: Cloudflare as code. Zone adopted: imports applied, follow-up plan shows no changes. M2 (VM) is on hold.
 
 ## Completed
 - M0: repository foundation (module `github.com/cryskram/orbit`, `cmd/orbit`, flake devshell, `just check`).
@@ -23,8 +23,7 @@ M1.5: Cloudflare as code. Adoption plan verified (10 imports, 0 changes); waitin
 - `go build ./cmd/orbit` builds; binary exits 2 with "no commands yet".
 
 ## Next actions
-1. Owner runs `terraform apply` in `infra/cloudflare` (imports only, no changes).
-2. Design the R2 private drive.
+1. Design the R2 private drive.
 
 ## Infrastructure state
 Unknown until explicitly inspected with user approval. Do not infer that Cloudflare, CloudPe, or Vercel changes have occurred.
