@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orbit-drive",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-08-22",
+  "assets": {
+    "directory": "dist/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "drive-dev"
+    }
+  ],
+  "vars": {
+    "ACCESS_AUD": "dev",
+    "ACCESS_TEAM_DOMAIN": "dev.invalid"
+  }
+}

@@ -21,6 +21,7 @@
               gopls
               golangci-lint
               just
+              nodejs
               terraform
               cloudflared
               rclone
