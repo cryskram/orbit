@@ -26,7 +26,7 @@ Records are managed in `infra/cloudflare` (D014). Besides the table below, the z
 
 `www` must keep an explicit record; deleting it would let the wildcard send it to Orbit. `orbit.vageesh.in` needs no record of its own: the wildcard covers it and Traefik routes it to the dashboard.
 
-Reserved service names: `www`, `orbit`, and every name that has an explicit record in the zone.
+Reserved service names: `www`, `orbit`, `files` (private drive, D015), and every name that has an explicit record in the zone.
 
 The apex and `www` serve the Vercel portfolio and stay DNS only, as Vercel recommends; Vercel issues their certificates. Take record values from the Vercel dashboard, never from memory, and do not commit them.
 

@@ -15,6 +15,9 @@ Browser
 
 Applications use `<service>.vageesh.in`; the Orbit dashboard is `orbit.vageesh.in`. Wildcard DNS resolves unclaimed names to the Tunnel target; explicit records (root, `www`, anything else already in the zone) take precedence and stay untouched. Traefik routes only registered services; unknown hostnames return 404.
 
+## Private drive
+`files.<zone>` is served by a Cloudflare Worker (`web/`) over a private R2 bucket, behind Cloudflare Access; it does not use the VM or the tunnel (D015).
+
 ## Intended deployment path
 ```text
 Developer

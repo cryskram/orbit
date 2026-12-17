@@ -74,6 +74,11 @@ Status: accepted
 
 `infra/cloudflare` manages DNS records, zone settings and DNSSEC for any zone; every account-specific value lives in a gitignored `terraform.tfvars`. Existing records are adopted with `import` blocks driven by `import_record_ids`; an empty map creates them instead, so forks need no code changes. The zone itself is only looked up, and DNSSEC has `prevent_destroy`.
 
+## D015: Private drive on Workers, R2 and Access
+Status: accepted
+
+`files.<zone>` is one Cloudflare Worker (UI and API) bound to a private R2 bucket, behind Cloudflare Access with one-time email codes for an allow list. The `workers.dev` address is disabled and the Worker verifies the Access JWT on every request, so neither layer alone guards the data. No R2 keys exist. `infra/drive` is a separate Terraform root with its own state, and Terraform deploys the built Worker too. Vercel hosting was rejected: Access can't gate DNS-only hosts and `*.vercel.app` would bypass it. Expiring single-file share links come in phase 2.
+
 ## Open decisions
 - Whether control plane initially runs locally or on the VM.
 - Traefik Docker provider versus file provider.
