@@ -69,6 +69,11 @@ Status: accepted
 
 cloud-init joins Tailscale with a single-use auth key; SSH happens over the tailnet. A failed join means replacing the VM, not opening ports.
 
+## D014: Cloudflare managed by Terraform
+Status: accepted
+
+`infra/cloudflare` manages DNS records, zone settings and DNSSEC for any zone; every account-specific value lives in a gitignored `terraform.tfvars`. Existing records are adopted with `import` blocks driven by `import_record_ids`; an empty map creates them instead, so forks need no code changes. The zone itself is only looked up, and DNSSEC has `prevent_destroy`.
+
 ## Open decisions
 - Whether control plane initially runs locally or on the VM.
 - Traefik Docker provider versus file provider.

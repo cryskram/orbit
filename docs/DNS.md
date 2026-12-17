@@ -13,6 +13,8 @@
 
 No Vercel records existed. The portfolio is a Vercel project that was never attached to this domain. Public lookups cannot list every subdomain; compare with the hPanel zone before switching.
 
+Records are managed in `infra/cloudflare` (D014). Besides the table below, the zone holds a `commitfm` CNAME (another Vercel project) and a Google site-verification TXT.
+
 ## Target zone (Cloudflare, Free plan, full setup)
 | Name | Type | Value | Proxy | When |
 |---|---|---|---|---|

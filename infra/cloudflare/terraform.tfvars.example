@@ -1,0 +1,45 @@
+zone_name = "example.com"
+
+dns_records = {
+  apex = {
+    name    = "@"
+    type    = "CNAME"
+    content = "<target from your host>"
+  }
+  www = {
+    name    = "www"
+    type    = "CNAME"
+    content = "<target from your host>"
+  }
+  mx = {
+    name     = "@"
+    type     = "MX"
+    content  = "."
+    priority = 0
+  }
+  spf = {
+    name    = "@"
+    type    = "TXT"
+    content = "v=spf1 -all"
+  }
+  dmarc = {
+    name    = "_dmarc"
+    type    = "TXT"
+    content = "v=DMARC1; p=reject"
+  }
+}
+
+zone_settings = {
+  ssl              = "strict"
+  always_use_https = "on"
+}
+
+dnssec_enabled = true
+
+import_record_ids = {
+  apex  = "<record id>"
+  www   = "<record id>"
+  mx    = "<record id>"
+  spf   = "<record id>"
+  dmarc = "<record id>"
+}

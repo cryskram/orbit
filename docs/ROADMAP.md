@@ -23,8 +23,14 @@ Status: complete (see [DNS.md](DNS.md))
 - [x] Owner hardens the zone (Phase B).
 No DNS or account changes without explicit approval.
 
-## M2: CloudPe infrastructure design
+## M1.5: Cloudflare as code
 Status: in progress
+- [x] Adopt the existing zone (records, SSL settings, DNSSEC) in `infra/cloudflare`; plan shows 10 imports and no changes.
+- [ ] Owner runs the import-only `terraform apply` to record state.
+- [ ] Private drive on R2 with expiring share links.
+
+## M2: VM infrastructure (provider to be decided)
+Status: on hold; CloudPe draft in `infra/cloudpe`
 - [x] Verify billing granularity and VM pricing.
 - [ ] Verify balance and credit/trial terms (owner, in the dashboard).
 - [x] Verify public IPv4, storage, networking and extra charges.
