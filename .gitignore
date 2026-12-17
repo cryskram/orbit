@@ -32,3 +32,5 @@ credentials/
 .vscode/
 .DS_Store
 *.swp
+*.tfplan
+tfplan
