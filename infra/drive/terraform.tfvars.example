@@ -1,0 +1,4 @@
+zone_name        = "example.com"
+bucket_name      = "example-drive"
+allowed_emails   = ["owner@example.com"]
+access_team_name = "example-team"
