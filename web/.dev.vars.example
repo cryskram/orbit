@@ -1,1 +1,2 @@
 DEV_AUTH_BYPASS=1
+SHARE_SECRET=dev-share-secret

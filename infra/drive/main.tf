@@ -54,6 +54,37 @@ resource "cloudflare_zero_trust_access_application" "drive" {
   ]
 }
 
+resource "random_password" "share_secret" {
+  length  = 48
+  special = false
+}
+
+resource "cloudflare_zero_trust_access_policy" "share_public" {
+  account_id = local.account_id
+  name       = "Share links"
+  decision   = "bypass"
+
+  include = [
+    {
+      everyone = {}
+    }
+  ]
+}
+
+resource "cloudflare_zero_trust_access_application" "share" {
+  account_id = local.account_id
+  name       = "${local.hostname} share links"
+  type       = "self_hosted"
+  domain     = "${local.hostname}/s/*"
+
+  policies = [
+    {
+      id         = cloudflare_zero_trust_access_policy.share_public.id
+      precedence = 1
+    }
+  ]
+}
+
 resource "cloudflare_workers_script" "drive" {
   account_id         = local.account_id
   script_name        = var.script_name
@@ -88,6 +119,11 @@ resource "cloudflare_workers_script" "drive" {
       name = "ACCESS_TEAM_DOMAIN"
       type = "plain_text"
       text = local.team_domain
+    },
+    {
+      name = "SHARE_SECRET"
+      type = "secret_text"
+      text = random_password.share_secret.result
     }
   ]
 }

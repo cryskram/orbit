@@ -1,5 +1,6 @@
 import type { Env } from "./env";
 import { validKey, validPrefix } from "./keys";
+import { MAX_SHARE_HOURS, signShare } from "./share";
 
 const MAX_UPLOAD_BYTES = 104857600;
 const INLINE_TYPES = new Set([
@@ -12,6 +13,22 @@ const INLINE_TYPES = new Set([
 
 function isKeep(key: string): boolean {
   return key === ".keep" || key.endsWith("/.keep");
+}
+
+export function fileResponse(key: string, obj: R2ObjectBody): Response {
+  const type = obj.httpMetadata?.contentType ?? "application/octet-stream";
+  const base = key.slice(key.lastIndexOf("/") + 1);
+  const disposition = INLINE_TYPES.has(type) ? "inline" : "attachment";
+  return new Response(obj.body, {
+    headers: {
+      "Content-Type": type,
+      "Content-Disposition":
+        `${disposition}; filename*=UTF-8''${encodeURIComponent(base)}`,
+      "Content-Length": String(obj.size),
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox",
+    },
+  });
 }
 
 function requireOrbit(request: Request): Response | null {
@@ -98,19 +115,7 @@ export async function handleApi(
       if (obj === null) {
         return new Response(null, { status: 404 });
       }
-      const type = obj.httpMetadata?.contentType ?? "application/octet-stream";
-      const base = key.slice(key.lastIndexOf("/") + 1);
-      const disposition = INLINE_TYPES.has(type) ? "inline" : "attachment";
-      return new Response(obj.body, {
-        headers: {
-          "Content-Type": type,
-          "Content-Disposition":
-            `${disposition}; filename*=UTF-8''${encodeURIComponent(base)}`,
-          "Content-Length": String(obj.size),
-          "X-Content-Type-Options": "nosniff",
-          "Content-Security-Policy": "sandbox",
-        },
-      });
+      return fileResponse(key, obj);
     }
 
     if (request.method === "DELETE") {
@@ -164,6 +169,36 @@ export async function handleApi(
     }
 
     return new Response(null, { status: 404 });
+  }
+
+  if (url.pathname === "/api/share" && request.method === "POST") {
+    const denied = requireOrbit(request);
+    if (denied) return denied;
+    const key = params.get("key") ?? "";
+    if (!validKey(key)) {
+      return new Response(null, { status: 400 });
+    }
+    const rawHours = params.get("hours") ?? "";
+    if (!/^\d+$/.test(rawHours)) {
+      return new Response(null, { status: 400 });
+    }
+    const hours = Number(rawHours);
+    if (!Number.isInteger(hours) || hours < 1 || hours > MAX_SHARE_HOURS) {
+      return new Response(null, { status: 400 });
+    }
+    const obj = await env.BUCKET.get(key);
+    if (obj === null) {
+      return new Response(null, { status: 404 });
+    }
+    const expiresAt = Math.floor(Date.now() / 1000) + hours * 3600;
+    const token = await signShare(key, expiresAt, env.SHARE_SECRET);
+    return Response.json(
+      {
+        url: `${new URL(request.url).origin}/s/${token}`,
+        expires: new Date(expiresAt * 1000).toISOString(),
+      },
+      { status: 201 },
+    );
   }
 
   return new Response(null, { status: 404 });
