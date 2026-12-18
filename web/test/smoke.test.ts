@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import worker from "../src/worker/index";
 import type { Env } from "../src/worker/env";
 
-const testEnv = env as unknown as Env;
+// .dev.vars may enable the bypass locally; tests must not depend on it.
+const testEnv = { ...(env as unknown as Env), DEV_AUTH_BYPASS: undefined };
 
 describe("worker gate", () => {
   it("serves /api/health to an authorized dev request", async () => {
