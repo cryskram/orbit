@@ -23,7 +23,7 @@ M1.5: Cloudflare as code. Zone adopted: imports applied, follow-up plan shows no
 - `go build ./cmd/orbit` builds; binary exits 2 with "no commands yet".
 
 ## Next actions
-1. Build the private drive (D015): `web/` Worker and `infra/drive`; owner applies with an edit token.
+1. Drive phase 2: expiring single-file share links.
 
 ## Infrastructure state
 Unknown until explicitly inspected with user approval. Do not infer that Cloudflare, CloudPe, or Vercel changes have occurred.

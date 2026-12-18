@@ -27,7 +27,7 @@ No DNS or account changes without explicit approval.
 Status: in progress
 - [x] Adopt the existing zone (records, SSL settings, DNSSEC) in `infra/cloudflare`; plan shows 10 imports and no changes.
 - [x] Owner applied the imports; follow-up plan shows no changes.
-- [ ] Private drive at `files.<zone>`: Worker + R2 + Access (D015), in progress.
+- [x] Private drive at `files.<zone>`: Worker + R2 + Access (D015); owner applied, login and upload verified, both roots plan clean.
 - [ ] Expiring single-file share links (phase 2).
 
 ## M2: VM infrastructure (provider to be decided)
