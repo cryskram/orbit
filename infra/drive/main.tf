@@ -16,19 +16,11 @@ resource "cloudflare_r2_bucket" "drive" {
   name       = var.bucket_name
 }
 
-resource "cloudflare_zero_trust_organization" "this" {
-  account_id  = local.account_id
-  name        = var.access_team_name
-  auth_domain = local.team_domain
-}
-
 resource "cloudflare_zero_trust_access_identity_provider" "otp" {
   account_id = local.account_id
   name       = "One-time PIN"
   type       = "onetimepin"
   config     = {}
-
-  depends_on = [cloudflare_zero_trust_organization.this]
 }
 
 resource "cloudflare_zero_trust_access_policy" "owner" {
