@@ -13,6 +13,26 @@ type ListResult = {
   cursor?: string;
 };
 
+export class SessionExpiredError extends Error {
+  constructor() {
+    super("Session expired");
+    this.name = "SessionExpiredError";
+  }
+}
+
+export function isSessionExpired(error: unknown): boolean {
+  return error instanceof SessionExpiredError;
+}
+
+function isExpiredResponse(response: Response): boolean {
+  return (
+    response.type === "opaqueredirect" ||
+    response.status === 401 ||
+    response.status === 403 ||
+    (response.status >= 300 && response.status < 400)
+  );
+}
+
 function statusError(status: number, statusText: string): Error {
   const text = statusText.trim();
   return new Error(
@@ -21,7 +41,10 @@ function statusError(status: number, statusText: string): Error {
 }
 
 async function request(url: string, init: RequestInit): Promise<Response> {
-  const response = await fetch(url, init);
+  const response = await fetch(url, { ...init, redirect: "manual" });
+  if (isExpiredResponse(response)) {
+    throw new SessionExpiredError();
+  }
   if (!response.ok) {
     throw statusError(response.status, response.statusText);
   }
@@ -38,6 +61,29 @@ export async function list(
   }
   const response = await request(url, { method: "GET" });
   return (await response.json()) as ListResult;
+}
+
+async function probeSessionExpired(): Promise<boolean> {
+  try {
+    const response = await fetch("/api/health", { redirect: "manual" });
+    return (
+      response.type === "opaqueredirect" ||
+      response.status === 401 ||
+      response.status === 403
+    );
+  } catch {
+    return false;
+  }
+}
+
+function rejectAfterProbe(reject: (error: Error) => void): void {
+  void probeSessionExpired().then((expired) => {
+    reject(
+      expired
+        ? new SessionExpiredError()
+        : new Error("Upload failed: network error"),
+    );
+  });
 }
 
 export function upload(
@@ -57,7 +103,15 @@ export function upload(
       onProgress(event.lengthComputable ? event.loaded / event.total : 0);
     };
     xhr.onload = (): void => {
-      if (xhr.status >= 200 && xhr.status < 300) {
+      if (xhr.status === 0) {
+        rejectAfterProbe(reject);
+      } else if (
+        xhr.status === 401 ||
+        xhr.status === 403 ||
+        (xhr.status >= 300 && xhr.status < 400)
+      ) {
+        reject(new SessionExpiredError());
+      } else if (xhr.status >= 200 && xhr.status < 300) {
         onProgress(1);
         resolve();
       } else {
@@ -65,7 +119,7 @@ export function upload(
       }
     };
     xhr.onerror = (): void => {
-      reject(new Error("Upload failed: network error"));
+      rejectAfterProbe(reject);
     };
     xhr.onabort = (): void => {
       reject(new Error("Upload cancelled"));
@@ -94,8 +148,12 @@ export async function removeFolder(prefix: string): Promise<void> {
     {
       method: "DELETE",
       headers: { "X-Orbit": "1" },
+      redirect: "manual",
     },
   );
+  if (isExpiredResponse(response)) {
+    throw new SessionExpiredError();
+  }
   if (response.status === 409) {
     throw new Error("Folder is not empty");
   }
