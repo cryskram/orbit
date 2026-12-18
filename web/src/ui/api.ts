@@ -162,6 +162,17 @@ export async function removeFolder(prefix: string): Promise<void> {
   }
 }
 
+export async function share(
+  key: string,
+  hours: number,
+): Promise<{ url: string; expires: string }> {
+  const response = await request(
+    `/api/share?key=${encodeURIComponent(key)}&hours=${hours}`,
+    { method: "POST", headers: { "X-Orbit": "1" } },
+  );
+  return (await response.json()) as { url: string; expires: string };
+}
+
 export function fileUrl(key: string): string {
   return `/api/file?key=${encodeURIComponent(key)}`;
 }

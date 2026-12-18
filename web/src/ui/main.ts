@@ -7,6 +7,7 @@ import {
   makeFolder,
   remove,
   removeFolder,
+  share,
   upload,
 } from "./api";
 import "./style.css";
@@ -72,6 +73,20 @@ function formatSize(bytes: number): string {
     value /= 1024;
   }
   return `${value.toFixed(1)} ${unit}`;
+}
+
+function formatDateTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+  return date.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 function formatDate(uploaded: string): string {
@@ -143,6 +158,12 @@ const pathNav = el("nav", "path");
 pathNav.setAttribute("aria-label", "Breadcrumb");
 const topActions = el("div", "top-actions");
 
+const filterToggle = button("⌕", "btn filter-toggle", () => {
+  setFilterOpen(!topbar.classList.contains("filter-open"));
+});
+filterToggle.setAttribute("aria-label", "Filter files");
+filterToggle.setAttribute("aria-expanded", "false");
+
 const filterInput = el("input", "filter-input");
 filterInput.type = "search";
 filterInput.placeholder = "Filter…";
@@ -158,13 +179,13 @@ fileInput.addEventListener("change", () => {
   fileInput.value = "";
 });
 
-const uploadButton = button("Upload", "btn primary", () => {
+const uploadButton = button("Upload", "btn primary upload-btn", () => {
   fileInput.click();
 });
-const folderButton = button("New folder", "btn", () => {
+const folderButton = button("New folder", "btn folder-btn", () => {
   void createFolder();
 });
-topActions.append(filterInput, folderButton, uploadButton);
+topActions.append(filterToggle, filterInput, folderButton, uploadButton);
 topbar.append(pathNav, topActions);
 
 const titleEl = el("h1", "title");
@@ -285,6 +306,12 @@ const lbNext = button("›", "lb-btn lb-side lb-next", () => {
   stepLightbox(1);
 });
 lbNext.setAttribute("aria-label", "Next image");
+const lbShare = button("Share", "btn lb-btn lb-share", () => {
+  const file = displayedImages[lightboxIndex];
+  if (file !== undefined) {
+    openShare(file, lbShare);
+  }
+});
 const lbName = el("p", "lb-name");
 const lbSize = el("span", "lb-meta-part");
 const lbDate = el("span", "lb-meta-part");
@@ -300,7 +327,7 @@ const lbDelete = button("Delete", "btn lb-btn lb-delete", () => {
   }
 });
 const lbActions = el("div", "lb-actions");
-lbActions.append(lbDownload, lbDelete);
+lbActions.append(lbDownload, lbShare, lbDelete);
 const lbBar = el("div", "lb-bar");
 lbBar.append(lbMeta, lbActions);
 lightbox.append(lbImage, lbClose, lbPrev, lbNext, lbBar);
@@ -367,6 +394,76 @@ sessionSheet.append(
 );
 sessionBackdrop.append(sessionSheet);
 
+const shareBackdrop = el("div", "dialog-backdrop share-backdrop");
+shareBackdrop.hidden = true;
+const shareSheet = el("div", "dialog-sheet share-sheet");
+shareSheet.setAttribute("role", "dialog");
+shareSheet.setAttribute("aria-modal", "true");
+shareSheet.setAttribute("aria-labelledby", "share-title");
+const shareTitle = el("h2", "dialog-title", "Share file");
+shareTitle.id = "share-title";
+const shareName = el("p", "share-name");
+const shareLabel = el("p", "share-label", "Link expires after");
+const shareSegmented = el("div", "segmented");
+shareSegmented.setAttribute("role", "group");
+shareSegmented.setAttribute("aria-label", "Link duration");
+const shareOptions = [
+  [1, "1 hour"],
+  [24, "1 day"],
+  [72, "3 days"],
+] as const;
+const shareButtons: HTMLButtonElement[] = [];
+for (const [hours, label] of shareOptions) {
+  const option = button(label, "segmented-btn", () => {
+    setShareHours(hours);
+  });
+  option.dataset.hours = String(hours);
+  option.setAttribute("aria-pressed", String(hours === 24));
+  shareButtons.push(option);
+  shareSegmented.append(option);
+}
+const shareUrl = el("input", "share-url");
+shareUrl.type = "text";
+shareUrl.readOnly = true;
+shareUrl.setAttribute("aria-label", "Share link");
+const shareCopy = button("Copy link", "btn primary share-copy", () => {
+  void copyShareLink();
+});
+const shareUrlRow = el("div", "share-url-row");
+shareUrlRow.append(shareUrl, shareCopy);
+const shareExpires = el("p", "share-expires");
+const shareResult = el("div", "share-result");
+shareResult.hidden = true;
+shareResult.append(shareUrlRow, shareExpires);
+const shareNote = el(
+  "p",
+  "share-note",
+  "Anyone with this link can open this file until it expires.",
+);
+const shareClose = button("Close", "btn", () => {
+  closeShare();
+});
+const shareCreate = button("Create link", "btn primary share-create", () => {
+  void createShareLink();
+});
+const shareActions = el("div", "dialog-actions");
+shareActions.append(shareClose, shareCreate);
+shareSheet.append(
+  shareTitle,
+  shareName,
+  shareLabel,
+  shareSegmented,
+  shareResult,
+  shareNote,
+  shareActions,
+);
+shareBackdrop.append(shareSheet);
+shareBackdrop.addEventListener("click", (event) => {
+  if (event.target === shareBackdrop && !shareCreate.disabled) {
+    closeShare();
+  }
+});
+
 const toasts = el("div", "toasts");
 
 root.append(
@@ -376,6 +473,7 @@ root.append(
   tray,
   lightbox,
   dialogBackdrop,
+  shareBackdrop,
   sessionBackdrop,
   dropOverlay,
   toasts,
@@ -657,6 +755,11 @@ function renderEntries(): void {
     const menu = el("div", "menu");
     menu.hidden = true;
     menu.setAttribute("role", "menu");
+    const shareItem = button("Share", "menu-item", () => {
+      closeMenu();
+      openShare(file, menuButton);
+    });
+    shareItem.setAttribute("role", "menuitem");
     const downloadItem = el("a", "menu-item", "Download");
     downloadItem.href = fileUrl(file.key);
     downloadItem.download = name;
@@ -669,16 +772,15 @@ function renderEntries(): void {
       void deleteFile(file, false);
     });
     deleteItem.setAttribute("role", "menuitem");
-    menu.append(downloadItem, deleteItem);
+    menu.append(shareItem, downloadItem, deleteItem);
     menuWrap.append(menuButton, menu);
 
-    row.append(
-      el("span", "badge", badgeText(name)),
-      link,
+    const metaWrap = el("span", "doc-meta-wrap");
+    metaWrap.append(
       el("span", "doc-meta doc-size", formatSize(file.size)),
       el("span", "doc-meta doc-date", formatDate(file.uploaded)),
-      menuWrap,
     );
+    row.append(el("span", "badge", badgeText(name)), link, metaWrap, menuWrap);
     docsList.append(row);
   }
 
@@ -740,6 +842,7 @@ function navigate(nextPrefix: string): void {
   knownNames.clear();
   loaded = false;
   closeMenu();
+  setFilterOpen(false);
   history.pushState(null, "", hrefFor(nextPrefix));
   renderHeader();
   countLine.textContent = "";
@@ -828,6 +931,104 @@ dialogInput.addEventListener("keydown", (event) => {
     confirmDialogClick();
   }
 });
+
+function setFilterOpen(open: boolean): void {
+  topbar.classList.toggle("filter-open", open);
+  filterToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    filterInput.focus();
+    filterInput.select();
+  }
+}
+
+let shareKey = "";
+let shareHours = 24;
+let shareReturnFocus: HTMLElement | null = null;
+
+function setShareHours(hours: number): void {
+  shareHours = hours;
+  for (const option of shareButtons) {
+    option.setAttribute(
+      "aria-pressed",
+      String(Number(option.dataset.hours) === hours),
+    );
+  }
+}
+
+function openShare(file: FileEntry, opener: HTMLElement): void {
+  shareKey = file.key;
+  shareName.textContent = baseName(file.key);
+  setShareHours(24);
+  shareResult.hidden = true;
+  shareUrl.value = "";
+  shareExpires.textContent = "";
+  shareCreate.disabled = false;
+  shareCreate.textContent = "Create link";
+  shareReturnFocus = opener;
+  shareBackdrop.hidden = false;
+  shareCreate.focus();
+}
+
+function closeShare(): void {
+  if (shareBackdrop.hidden) {
+    return;
+  }
+  shareBackdrop.hidden = true;
+  shareKey = "";
+  if (shareReturnFocus !== null && shareReturnFocus.isConnected) {
+    shareReturnFocus.focus();
+  }
+  shareReturnFocus = null;
+}
+
+async function createShareLink(): Promise<void> {
+  if (shareKey === "" || shareCreate.disabled) {
+    return;
+  }
+  shareCreate.disabled = true;
+  shareCreate.textContent = "Creating…";
+  try {
+    const result = await share(shareKey, shareHours);
+    shareUrl.value = result.url;
+    shareExpires.textContent = `Expires ${formatDateTime(result.expires)}`;
+    shareResult.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  } catch (error) {
+    if (isSessionExpired(error)) {
+      closeShare();
+      showSessionExpired();
+    } else {
+      toast(`Couldn't create share link: ${errorMessage(error)}`, true);
+    }
+  } finally {
+    shareCreate.disabled = false;
+    shareCreate.textContent = "Create link";
+  }
+}
+
+async function copyShareLink(): Promise<void> {
+  const url = shareUrl.value;
+  if (url === "") {
+    return;
+  }
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    copied = true;
+  } catch {
+    shareUrl.focus();
+    shareUrl.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+  }
+  if (copied) {
+    toast("Link copied");
+  }
+}
 
 async function createFolder(): Promise<void> {
   const value = await openDialog({
@@ -1220,6 +1421,15 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
     }
     return;
   }
+  if (!shareBackdrop.hidden) {
+    if (event.key === "Escape" && !shareCreate.disabled) {
+      event.preventDefault();
+      closeShare();
+    } else if (event.key === "Tab") {
+      trapTab(event, shareSheet);
+    }
+    return;
+  }
   if (lightboxOpen) {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -1253,8 +1463,7 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
   }
   if (event.key === "/") {
     event.preventDefault();
-    filterInput.focus();
-    filterInput.select();
+    setFilterOpen(true);
   } else if (event.key === "u") {
     event.preventDefault();
     fileInput.click();
@@ -1307,6 +1516,7 @@ window.addEventListener("popstate", () => {
   knownNames.clear();
   loaded = false;
   closeMenu();
+  setFilterOpen(false);
   renderHeader();
   countLine.textContent = "";
   void load(false);
