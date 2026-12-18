@@ -22,7 +22,7 @@ variable "access_team_name" {
 
 variable "session_duration" {
   type    = string
-  default = "24h"
+  default = "1h"
 }
 
 variable "script_name" {
