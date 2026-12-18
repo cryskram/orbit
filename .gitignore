@@ -39,3 +39,5 @@ web/node_modules/
 web/dist/
 web/.dev.vars
 web/.wrangler/
+
+infra/backend.tfbackend
