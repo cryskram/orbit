@@ -16,7 +16,8 @@ variable "allowed_emails" {
 }
 
 variable "access_team_name" {
-  type = string
+  type        = string
+  description = "Existing Zero Trust team name, created once via dashboard onboarding (Free plan)."
 }
 
 variable "session_duration" {
